@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Srpski Game — Serb dili oyunu</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--p2:#e8eef6;--text:#14202e;--muted:#5a6a7d;--line:#d0dae7;--green:#22b07d;--blue:#3b82d6;--red:#d64545;--okbg:#d9f4e8;--badbg:#fbe1e1;--on:#06281a;--onb:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101827;--panel:#1b2738;--p2:#243248;--text:#f4f7fb;--muted:#aab7c8;--line:#3b506a;--green:#55d6a0;--blue:#77b7ff;--red:#ff8585;--okbg:#174535;--badbg:#512d36;--onb:#102033}}
+:root[data-theme="dark"]{--bg:#101827;--panel:#1b2738;--p2:#243248;--text:#f4f7fb;--muted:#aab7c8;--line:#3b506a;--green:#55d6a0;--blue:#77b7ff;--red:#ff8585;--okbg:#174535;--badbg:#512d36;--onb:#102033}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:20px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px}
+.logo{font-weight:900;letter-spacing:1px;font-size:22px}.logo span{color:var(--green)}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px}
+.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.eyebrow{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:24px;margin:8px 0 6px}
+p{color:var(--muted);line-height:1.5;margin:5px 0 14px}
+.word{font-size:40px;font-weight:850;text-align:center;margin:20px 0 10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:13px 15px;font-weight:700;color:var(--on);background:var(--green)}
+button:active{transform:scale(.98)}
+button.sec{background:var(--p2);color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
+.answers{display:grid;gap:9px;margin-top:16px}
+.answers button{background:var(--p2);color:var(--text);border:1px solid var(--line);text-align:left}
+.answers button.correct{border-color:var(--green);background:var(--okbg)}
+.answers button.wrong{border-color:var(--red);background:var(--badbg)}
+.feedback{min-height:26px;margin-top:12px;font-weight:700}.good{color:var(--green)}.bad{color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.tabs button{font-size:12px;padding:11px 2px;background:var(--p2);color:var(--text);border:1px solid var(--line)}
+.tabs button.active{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.hidden{display:none!important}
+.drow{flex-wrap:wrap}
+.vscreen{min-height:300px;background:var(--p2);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;margin:12px 0}.vscreen>*{animation:fi .5s}.vscreen .word{margin:4px 0}.vscreen .vm{font-size:28px;color:var(--green)}.vc{font-size:20px;color:var(--muted)}.vt{margin:6px 0;color:var(--blue);font-weight:700}.vtag{font-size:12px;color:var(--muted);font-weight:700}@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:var(--text);font:inherit}
+.daily{margin-bottom:14px;padding:16px}.drow{display:flex;justify-content:space-between;align-items:center;gap:10px}.drow b{font-size:22px;display:block}.drow small{color:var(--muted);font-size:12px}
+h2{font-size:17px;margin:18px 0 4px}
+details{background:var(--p2);border-radius:12px;padding:12px;margin-top:8px}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--text);line-height:1.7}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.ag button{background:var(--p2);color:var(--text);border:1px solid var(--line);padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.ag b{font-size:22px}.ag small{color:var(--muted);font-size:11px;font-weight:600}
+.progress{height:8px;background:var(--p2);border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.matchgrid button{min-height:60px;background:var(--p2);color:var(--text);border:1px solid var(--line);font-size:14px}
+.matchgrid button.selected{outline:2px solid var(--blue)}.matchgrid button.matched{opacity:.35;pointer-events:none}
+.list{display:grid;gap:8px;margin-top:12px}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--p2);border-radius:12px;padding:10px 12px;gap:8px}
+.item strong{display:block}.item small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+@media(min-width:600px){main{padding-top:30px}.card{padding:26px}.word{font-size:48px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div><div class="logo">SRPSKI <span>GAME 🇷🇸</span></div><div class="sub">Serb dili kursu — əlifbadan söhbətə</div></div>
+<button class="pill" id="soundbtn">🔊 Avto-səs: açıq</button>
+</header>
+<section class="stats">
+<div class="stat"><b id="points">0</b><small>Xal</small></div>
+<div class="stat"><b id="known">0</b><small>Düz cavab</small></div>
+<div class="stat"><b id="streak">0</b><small id="streaklbl">Seriya</small></div>
+</section>
+<section class="daily card" id="daily">
+<div class="drow"><div><b id="dstreak">🔥 0 gün</b><small id="dlevel"></small></div><div style="display:flex;gap:6px"><button id="dstart">▶ Yeni dərs</button><button class="sec" id="dvideo">🎬 Video</button></div></div>
+<div class="progress"><span id="dbar"></span></div>
+<div class="note" id="dtext" style="margin:0 0 10px"></div>
+<div class="item" id="wotd"></div>
+</section>
+<div class="tabs">
+<button class="active" data-tab="quiz">🎯 Test</button>
+<button data-tab="match">🧩 Cütlər</button>
+<button data-tab="learn">📚 Sözlər</button>
+<button data-tab="review">🔁 Səhvlər</button>
+<button data-tab="alpha">🔤 Əlifba</button>
+<button data-tab="lessons">📖 Dərslər</button>
+</div>
+<section id="quiz" class="card">
+<div class="eyebrow" id="modelbl">Test · bütün sözlər</div>
+<h1>Bu sözün mənası nədir?</h1>
+<div class="word" id="qword"></div>
+<div class="actions"><button class="sec" id="speak">🔊 Səsini dinlə</button><button class="sec" id="catbtn">💼 Mövzu: hamısı</button></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<div class="actions"><button class="sec" id="next">Növbəti söz →</button></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="note" id="round"></div>
+</section>
+<section id="match" class="card hidden">
+<div class="eyebrow">Yaddaş oyunu</div>
+<h1>Sözləri mənaları ilə tap</h1>
+<p>Əvvəl serbcə sözü, sonra uyğun mənanı seç. Hər cüt 5 xal.</p>
+<div class="matchgrid" id="matchgrid"></div>
+<div class="feedback" id="mfb"></div>
+<div class="actions"><button class="sec" id="newmatch">Yeni cütlər</button></div>
+</section>
+<section id="learn" class="card hidden">
+<div class="eyebrow">Söz bazası</div>
+<h1>Öyrəndiyimiz sözlər</h1>
+<p id="learnsub"></p>
+<input id="q" type="search" placeholder="Axtar: serbcə və ya Azərbaycanca…" autocomplete="off">
+<div class="list" id="wordlist"></div>
+<div class="actions"><button class="sec" id="reset">İrəliləyişi sıfırla</button></div>
+</section>
+<section id="review" class="card hidden">
+<div class="eyebrow">Təkrar rejimi</div>
+<h1>Səhv etdiyin sözlər</h1>
+<p id="reviewsub"></p>
+<div class="list" id="reviewlist"></div>
+<div class="actions">
+<button id="startmissed">Yalnız səhvlərlə test</button>
+<button class="sec" id="startall">Bütün sözlərlə test</button>
+</div>
+</section>
+<section id="video" class="card hidden">
+<div class="eyebrow">🎬 Video dərs</div>
+<div id="vscreen" class="vscreen"></div>
+<div class="progress"><span id="vbar"></span></div>
+<div class="actions"><button class="sec" id="vprev">⏮</button><button id="vplay">⏸</button><button class="sec" id="vnext">⏭</button></div>
+<div class="note">Serbcə söz və Azərbaycanca məna brauzerin səsi ilə oxunur. Telefonun səsini aç.</div>
+</section>
+<section id="lesson" class="card hidden">
+<div class="eyebrow" id="lstep"></div>
+<div class="progress"><span id="lbar"></span></div>
+<div id="lbody"></div>
+</section>
+<section id="alpha" class="card hidden">
+<div class="eyebrow">1-ci addım</div>
+<h1>Serb əlifbası (30 hərf)</h1>
+<p>Serb dili iki əlifbada yazılır: latın və kiril. Söz yazıldığı kimi oxunur. Hərfə basıb səsini dinlə. Qeyd olunmayan hərflər Azərbaycan dilindəki kimi oxunur.</p>
+<div class="ag" id="alphagrid"></div>
+</section>
+<section id="lessons" class="card hidden">
+<div class="eyebrow">2-ci addım</div>
+<h1>Qrammatika</h1>
+<div id="lessonlist"></div>
+<h1 style="margin-top:24px">Dialoqlar və cümlələr</h1>
+<p>Sətrin yanındakı 🔊 düyməsini basıb dinlə.</p>
+<div class="list" id="dialoglist"></div>
+</section>
+<p class="note">Səs brauzerin serb dili səsindən istifadə edir; internet və ya serb səs paketi lazım ola bilər. İrəliləyiş bu cihazda yadda saxlanır.</p>
+</main>
+<script>
+const W=[
+["Naravno","Əlbəttə"],["Možda","Bəlkə"],["Uvek","Həmişə"],["Nikada","Heç vaxt"],["Odmah","Dərhal"],
+["Kasnije","Sonra"],["Već","Artıq"],["Još","Hələ / daha"],["Dovoljno","Kifayət qədər"],["Zajedno","Birlikdə"],
+["Stvarno","Həqiqətən"],["Verovatno","Yəqin ki"],["Sigurno","Əmin / şübhəsiz"],["Nikako","Heç cür"],["Polako","Yavaş-yavaş"],
+["Brzo","Tez"],["Pažljivo","Diqqətlə"],["Zaboravio","Unutdum"],["Zapamtio","Yadda saxladım"],["Pokušaj","Cəhd et"],
+["Dosta","Bəsdir / kifayətdir"],["Skoro","Demək olar"],["Kasno","Gec"],["Rano","Erkən"],
+["Zdravo","Salam"],["Hvala","Təşəkkür"],["Molim","Buyurun / zəhmət olmasa"],["Izvini","Bağışla"],["Dobro","Yaxşı"],
+["Loše","Pis"],["Veliki","Böyük"],["Mali","Kiçik"],["Lep","Gözəl"],["Težak","Çətin"],
+["Lak","Asan"],["Nov","Yeni"],["Star","Köhnə / yaşlı"],["Voda","Su"],["Hleb","Çörək"],
+["Kuća","Ev"],["Grad","Şəhər"],["Prijatelj","Dost"],["Porodica","Ailə"],["Danas","Bu gün"],
+["Sutra","Sabah"],["Juče","Dünən"],["Sada","İndi"],["Ovde","Burada"],["Tamo","Orada"],
+["Gde","Harada"],["Kada","Nə vaxt"],["Zašto","Niyə"],["Kako","Necə"],["Ko","Kim"],
+["Šta","Nə"],["Razumem","Başa düşürəm"],["Ne razumem","Başa düşmürəm"],["Govorim","Danışıram"],["Volim","Sevirəm"],
+["Hoću","İstəyirəm"],["Treba","Lazımdır"],["Mogu","Bacarıram / edə bilərəm"],["Znam","Bilirəm"],
+["Posao","İş","iş"],["Kancelarija","Ofis","iş"],["Šef","Rəis","iş"],["Kolega","İş yoldaşı","iş"],["Sastanak","Görüş / iclas","iş"],
+["Plata","Maaş","iş"],["Ugovor","Müqavilə","iş"],["Radno vreme","İş saatları","iş"],["Odmor","Məzuniyyət / istirahət","iş"],["Poslodavac","İşəgötürən","iş"],
+["Radnik","İşçi","iş"],["Zadatak","Tapşırıq","iş"],["Rok","Son tarix","iş"],["Projekat","Layihə","iş"],["Izveštaj","Hesabat","iş"],
+["Klijent","Müştəri","iş"],["Kompanija","Şirkət","iş"],["Preduzeće","Müəssisə","iş"],["Razgovor za posao","İşə müsahibə","iş"],["Iskustvo","Təcrübə","iş"],
+["Biografija","Tərcümeyi-hal (CV)","iş"],["Zarada","Qazanc","iş"],["Račun","Hesab / faktura","iş"],["Porez","Vergi","iş"],["Dozvola","İcazə","iş"],
+["Smena","Növbə","iş"],["Prekovremeno","Əlavə iş saatı","iş"],["Otkaz","İşdən çıxma","iş"],["Obuka","Təlim","iş"],["Pregovori","Danışıqlar","iş"],
+["Ponuda","Təklif","iş"],["Cena","Qiymət","iş"],["Popust","Endirim","iş"],["Isporuka","Çatdırılma","iş"],["Dogovor","Razılaşma","iş"],
+["Potpis","İmza","iş"],["Dokument","Sənəd","iş"],["Imejl","E-poçt","iş"],["Poziv","Zəng","iş"],["Zauzet","Məşğul","iş"],
+["Tražim posao","İş axtarıram","iş"],["Radim u firmi","Firmada işləyirəm","iş"],["Imam sastanak","Görüşüm var","iş"],["Kada je rok?","Son tarix nə vaxtdır?","iş"],["Koliko je plata?","Maaş nə qədərdir?","iş"]
+];
+const X=(t,s)=>s.split("|").forEach(p=>{const[a,b]=p.split(":");W.push([a,b,t])});
+X("say","Jedan:Bir|Dva:İki|Tri:Üç|Četiri:Dörd|Pet:Beş|Šest:Altı|Sedam:Yeddi|Osam:Səkkiz|Devet:Doqquz|Deset:On|Sto:Yüz|Hiljada:Min");
+X("yemək","Hrana:Yemək|Meso:Ət|Riba:Balıq|Sir:Pendir|Mleko:Süd|Jaje:Yumurta|Čaj:Çay|Kafa:Qəhvə|Sok:Şirə|Voće:Meyvə|Povrće:Tərəvəz|Jabuka:Alma|Krompir:Kartof|Supa:Şorba|Šećer:Şəkər|So:Duz|Doručak:Səhər yeməyi|Ručak:Nahar|Večera:Şam yeməyi|Gladan:Ac|Žedan:Susuz");
+X("səyahət","Putovanje:Səyahət|Aerodrom:Hava limanı|Autobus:Avtobus|Voz:Qatar|Karta:Bilet|Hotel:Otel|Soba:Otaq|Ulica:Küçə|Levo:Sol|Desno:Sağ|Pravo:Düz|Blizu:Yaxın|Daleko:Uzaq|Mapa:Xəritə|Pasoš:Pasport|Prtljag:Baqaj|Gde je toalet?:Tualet haradadır?|Koliko košta?:Neçəyə başa gəlir?|Pomoć:Kömək|Bolnica:Xəstəxana|Apoteka:Aptek|Prodavnica:Mağaza|Pijaca:Bazar");
+X("ailə","Majka:Ana|Otac:Ata|Brat:Qardaş|Sestra:Bacı|Sin:Oğul|Ćerka:Qız (övlad)|Muž:Ər|Žena:Qadın / arvad|Dete:Uşaq|Deda:Baba|Baba:Nənə|Dečak:Oğlan|Devojka:Qız|Čovek:İnsan / kişi|Ime:Ad|Prezime:Soyad");
+X("feil","Biti:Olmaq|Imati:Sahib olmaq|Ići:Getmək|Doći:Gəlmək|Videti:Görmək|Čuti:Eşitmək|Reći:Demək|Pitati:Soruşmaq|Odgovoriti:Cavab vermək|Jesti:Yemək|Piti:İçmək|Spavati:Yatmaq|Raditi:İşləmək|Učiti:Öyrənmək|Čitati:Oxumaq|Pisati:Yazmaq|Kupiti:Almaq|Platiti:Ödəmək|Čekati:Gözləmək|Pomoći:Kömək etmək|Razumeti:Başa düşmək|Misliti:Düşünmək|Živeti:Yaşamaq|Voleti:Sevmək|Želeti:İstəmək / arzulamaq|Početi:Başlamaq|Završiti:Bitirmək|Zvati:Çağırmaq|Dati:Vermək|Uzeti:Götürmək");
+X("sifət","Ružan:Çirkin|Mlad:Gənc|Dug:Uzun|Kratak:Qısa|Visok:Hündür|Nizak:Alçaq|Topao:İsti|Hladan:Soyuq|Skup:Bahalı|Jeftin:Ucuz|Čist:Təmiz|Prljav:Çirkli|Srećan:Xoşbəxt|Tužan:Kədərli|Umoran:Yorğun|Bolestan:Xəstə|Zdrav:Sağlam|Tih:Sakit|Glasan:Səsli");
+X("söhbət","Dobro jutro:Sabahın xeyir|Dobar dan:Günün xeyir|Dobro veče:Axşamın xeyir|Laku noć:Gecən xeyrə|Doviđenja:Hələlik|Drago mi je:Tanış olmağıma şadam|Kako si?:Necəsən?|Dobro sam, hvala:Yaxşıyam, sağ ol|Nema problema:Problem yoxdur|Nema na čemu:Dəyməz|Izvinite:Bağışlayın|Pomozite mi:Mənə kömək edin|Ne znam:Bilmirəm|Govorite sporije:Daha yavaş danışın|Možete li ponoviti?:Təkrar edə bilərsiniz?|Da:Bəli|Ne:Xeyr|Slažem se:Razıyam|Odakle si?:Haralısan?|Iz Azerbejdžana sam:Azərbaycandanam");
+X("vaxt","Ponedeljak:Bazar ertəsi|Utorak:Çərşənbə axşamı|Sreda:Çərşənbə|Četvrtak:Cümə axşamı|Petak:Cümə|Subota:Şənbə|Nedelja:Bazar / həftə|Sat:Saat|Minut:Dəqiqə|Dan:Gün|Mesec:Ay|Godina:İl|Jutro:Səhər|Veče:Axşam|Noć:Gecə");
+X("qram","Ja:Mən|Ti:Sən|On:O (kişi)|Ona:O (qadın)|Mi:Biz|Vi:Siz|Oni:Onlar|I:Və|Ali:Amma|Ili:Və ya|Jer:Çünki|Ako:Əgər|U:-da / içində|Na:Üstündə / -a|Za:Üçün|Sa:İlə|Od:-dan|Do:-a qədər|Iz:İçindən|Bez:-sız|Kod:Yanında (kimdə)|Pre:Əvvəl|Posle:Ardınca|Između:Arasında|Ispod:Altında|Iznad:Üstündə|Pored:Yanında|Ovo:Bu|Sve:Hamısı|Svaki:Hər|Neki:Bəzi|Mnogo:Çox|Malo:Az|Više:Daha çox|Manje:Daha az|Vrlo:Çox (zərf)|Samo:Yalnız|Takođe:Həmçinin");
+X("bədən","Telo:Bədən|Glava:Baş|Lice:Üz|Oko:Göz|Uvo:Qulaq|Nos:Burun|Usta:Ağız|Zub:Diş|Vrat:Boyun|Ruka:Qol / əl|Prst:Barmaq|Noga:Ayaq|Leđa:Kürək|Stomak:Mədə|Srce:Ürək|Kosa:Saç|Koža:Dəri|Bol:Ağrı|Lekar:Həkim|Lek:Dərman|Temperatura:Hərarət|Prehlada:Soyuqdəymə|Glavobolja:Baş ağrısı|Zdravlje:Sağlamlıq|Kašalj:Öskürək");
+X("ev","Kuhinja:Mətbəx|Kupatilo:Hamam|Spavaća soba:Yataq otağı|Dnevna soba:Qonaq otağı|Vrata:Qapı|Prozor:Pəncərə|Stolica:Stul|Krevet:Çarpayı|Ključ:Açar|Zid:Divar|Pod:Döşəmə|Krov:Dam|Bašta:Bağ|Stan:Mənzil|Zgrada:Bina|Sprat:Mərtəbə|Lift:Lift|Svetlo:İşıq|Računar:Kompüter|Knjiga:Kitab|Olovka:Qələm|Papir:Kağız|Torba:Çanta|Novac:Pul");
+X("təbiət","Sunce:Günəş|Zvezda:Ulduz|Nebo:Səma|Oblak:Bulud|Kiša:Yağış|Sneg:Qar|Vetar:Külək|Magla:Duman|Vreme:Hava / vaxt|Reka:Çay|More:Dəniz|Jezero:Göl|Planina:Dağ|Šuma:Meşə|Drvo:Ağac|Cvet:Çiçək|Trava:Ot|Zemlja:Torpaq / ölkə|Ostrvo:Ada|Pas:İt|Mačka:Pişik|Konj:At|Ptica:Quş|Krava:İnək|Ovca:Qoyun|Medved:Ayı|Vuk:Canavar|Leto:Yay|Zima:Qış|Proleće:Yaz|Jesen:Payız");
+X("rəng","Crven:Qırmızı|Plav:Mavi|Zelen:Yaşıl|Žut:Sarı|Crn:Qara|Beo:Ağ|Siv:Boz|Narandžast:Narıncı|Ljubičast:Bənövşəyi|Roze:Çəhrayı|Braon:Qəhvəyi");
+X("geyim","Odeća:Geyim|Košulja:Köynək|Pantalone:Şalvar|Haljina:Don|Jakna:Gödəkçə|Kaput:Palto|Cipele:Ayaqqabı|Čarape:Corab|Kapa:Papaq|Naočare:Eynək|Prsten:Üzük|Kaiš:Kəmər|Džep:Cib|Veličina:Ölçü");
+X("feil","Otvoriti:Açmaq|Zatvoriti:Bağlamaq|Naći:Tapmaq|Tražiti:Axtarmaq|Izgubiti:İtirmək|Sresti:Rast gəlmək|Upoznati:Tanış olmaq|Poslati:Göndərmək|Primiti:Qəbul etmək|Pozvati:Dəvət etmək|Ostati:Qalmaq|Vratiti se:Qayıtmaq|Trčati:Qaçmaq|Hodati:Yerimək|Voziti:Sürmək|Leteti:Uçmaq|Plivati:Üzmək|Igrati:Oynamaq|Pevati:Mahnı oxumaq|Plakati:Ağlamaq|Smejati se:Gülmək|Gledati:Baxmaq|Slušati:Dinləmək|Govoriti:Danışmaq|Objasniti:İzah etmək|Pamtiti:Yadda saxlamaq|Zaboraviti:Unutmaq|Odlučiti:Qərar vermək|Pokušati:Cəhd etmək|Promeniti:Dəyişmək|Pripremiti:Hazırlamaq|Kuvati:Bişirmək");
+X("sifət","Širok:Geniş|Uski:Dar|Brz:Sürətli|Spor:Yavaş|Jak:Güclü|Slab:Zəif|Pun:Dolu|Prazan:Boş|Mekan:Yumşaq|Tvrd:Sərt|Bogat:Zəngin|Siromašan:Kasıb|Važan:Vacib|Moguć:Mümkün|Slobodan:Sərbəst|Pametan:Ağıllı|Glup:Axmaq|Zanimljiv:Maraqlı|Dosadan:Darıxdırıcı|Opasan:Təhlükəli|Siguran:Təhlükəsiz|Ljubazan:Nəzakətli");
+X("iş","Direktor:Direktor|Menadžer:Menecer|Inženjer:Mühəndis|Advokat:Vəkil|Učitelj:Müəllim|Vozač:Sürücü|Konobar:Ofisiant|Kuvar:Aşpaz|Prodavac:Satıcı|Radnja:Dükan / mağaza|Zanat:Peşə|Karijera:Karyera|Prijava:Müraciət|Firma:Firma|Profit:Gəlir|Troškovi:Xərclər|Budžet:Büdcə|Faktura:Faktura|Narudžbina:Sifariş|Zaposliti:İşə götürmək|Otpustiti:İşdən çıxarmaq");
+X("söhbət","Kako se zoveš?:Adın nədir?|Zovem se:Mənim adım|Koliko imaš godina?:Neçə yaşın var?|Gde živiš?:Harada yaşayırsan?|Živim u:Yaşayıram|Šta radiš?:Nə işlə məşğulsan?|Šta je ovo?:Bu nədir?|Pričam malo srpski:Az serbcə danışıram|Razumem malo:Bir az başa düşürəm|Srećan rođendan:Ad günün mübarək|Srećno:Uğurlar|Živeli:Sağlığına|Prijatno:Nuş olsun");
+const $=id=>document.getElementById(id);
+const get=(k,f)=>{try{const v=localStorage.getItem(k);return v===null?f:v}catch(e){return f}};
+const put=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+let points=+get("sgPoints",0)||0,known=+get("sgKnown",0)||0,best=+get("sgBest",0)||0;
+let streak=0,asked=0,cur=0,done=false,mode="all",cat="all",bag=[],sound=get("sgSound","1")==="1",resetArm=false;
+let missed=new Set((()=>{try{return JSON.parse(get("sgMissed","[]")).filter(i=>W[i])}catch(e){return[]}})());
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const TODAY=dstr(new Date()),YEST=dstr(new Date(Date.now()-864e5)),GOAL=100;
+let dayStreak=+get("sgDS",0)||0,lastDay=get("sgLD",""),dayXp=get("sgDD","")===TODAY?(+get("sgDX",0)||0):0;
+if(lastDay!==TODAY&&lastDay!==YEST)dayStreak=0;
+let seen={};try{seen=JSON.parse(get("sgSeen","{}"))||{}}catch(e){}
+const LV=["Yeni başlayan","Öyrənən","Danışmağa başlayan","Söhbət edən","Bacarıqlı","Usta","Serb dili ustası"];
+function addXp(n){points+=n;dayXp+=n;if(dayXp>=GOAL&&lastDay!==TODAY){lastDay=TODAY;dayStreak++}}
+function daily(){
+const m=Object.values(seen).filter(c=>c>=2).length,lv=Math.floor(points/300);
+$("dstreak").textContent="🔥 "+dayStreak+" gün";
+$("dlevel").textContent="Səviyyə "+(lv+1)+" · "+LV[Math.min(lv,LV.length-1)]+" · "+m+"/"+W.length+" söz mənimsənilib";
+$("dbar").style.width=Math.min(100,dayXp/GOAL*100)+"%";
+$("dtext").textContent=dayXp>=GOAL?"Bugünkü məqsəd tamamdır 🎉 Seriyan davam edir. İstəsən daha çox xal topla.":"Bugünkü məqsəd: "+dayXp+"/"+GOAL+" xal. Seriyanı saxlamaq üçün ən azı "+Math.ceil((GOAL-dayXp)/10)+" düzgün cavab qalıb.";
+}
+function wotd(){
+const w=W[parseInt(TODAY.replace(/-/g,""),10)%W.length],r=$("wotd");
+r.innerHTML="<div><small>Günün sözü</small><strong></strong><small></small></div>";
+r.firstChild.children[1].textContent=w[0];r.firstChild.children[2].textContent=w[1];
+const b=document.createElement("button");b.className="sec";b.textContent="🔊";b.onclick=()=>speak(w[0]);r.appendChild(b);
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){put("sgPoints",points);put("sgKnown",known);put("sgBest",best);put("sgMissed",JSON.stringify([...missed]));put("sgDS",dayStreak);put("sgLD",lastDay);put("sgDX",dayXp);put("sgDD",TODAY);put("sgSeen",JSON.stringify(seen))}
+function stats(){$("points").textContent=points;$("known").textContent=known;$("streak").textContent=streak;$("streaklbl").textContent="Seriya · rekord "+best;daily();save()}
+function say(t,c){$("feedback").textContent=t;$("feedback").className="feedback "+(c||"")}
+function speak(t){
+if(!("speechSynthesis" in window)){say("Bu brauzer səsi dəstəkləmir.","bad");return}
+try{
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(t);u.lang="sr-RS";u.rate=.82;
+const vs=speechSynthesis.getVoices();
+const v=vs.find(x=>x.lang.toLowerCase().startsWith("sr"))||vs.find(x=>/^(hr|bs)/i.test(x.lang));
+if(v)u.voice=v;
+speechSynthesis.speak(u);
+}catch(e){say("Səs bu cihazda işləmir, amma oyuna davam edə bilərsən.","bad")}
+}
+function paintSound(){$("soundbtn").textContent="🔊 Avto-səs: "+(sound?"açıq":"bağlı")}
+function pool(){const all=W.map((_,i)=>i).filter(i=>cat==="all"||W[i][2]===cat);return mode==="missed"?all.filter(i=>missed.has(i)):all}
+function nextIndex(){
+if(!pool().length)mode="all";
+if(!bag.length){bag=shuffle(pool());if(bag.length>1&&bag[bag.length-1]===cur){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}}
+return bag.pop();
+}
+function prog(){const n=asked%10;return(n===0&&asked>0?10:n)*10}
+function newQuestion(auto){
+done=false;say("");
+cur=nextIndex();
+$("modelbl").textContent=(mode==="missed"?"Təkrar · səhvlərim ("+missed.size+")":"Test")+" · "+(cat==="all"?"bütün sözlər":"📂 "+CL[cat]);
+$("qword").textContent=W[cur][0];
+const others=shuffle(W.map((_,i)=>i).filter(i=>i!==cur&&(cat==="all"||W[i][2]===cat))).slice(0,3);
+$("answers").innerHTML="";
+shuffle([cur,...others]).forEach(i=>{
+const b=document.createElement("button");b.textContent=W[i][1];b.dataset.i=i;
+b.onclick=()=>answer(b,i);$("answers").appendChild(b);
+});
+$("bar").style.width=prog()+"%";
+$("round").textContent="Sual "+(asked+1)+" · düzgün cavab 10 xal";
+if(auto&&sound)speak(W[cur][0]);
+}
+function answer(btn,i){
+if(done)return;done=true;
+[...$("answers").children].forEach(b=>{if(+b.dataset.i===cur)b.classList.add("correct");b.disabled=true});
+asked++;
+if(i===cur){
+addXp(10);known++;streak++;best=Math.max(best,streak);seen[cur]=(seen[cur]||0)+1;
+if(mode==="missed")missed.delete(cur);
+say(dayXp>=GOAL&&dayXp-10<GOAL?"🎉 Bugünkü məqsəd tamam! "+dayStreak+" günlük seriya 🔥":"Düzdür! +10 xal 🎉","good");
+}else{
+streak=0;btn.classList.add("wrong");missed.add(cur);seen[cur]=0;
+say("Düzgün cavab: "+W[cur][1],"bad");
+}
+if(asked%10===0)$("round").textContent="10 suallıq tur bitdi 🏆 Davam edə bilərsən.";
+$("bar").style.width=prog()+"%";
+stats();
+}
+let sel=null,found=0;
+function newMatch(){
+sel=null;found=0;$("mfb").textContent="";
+const ch=shuffle(W.map((_,i)=>i).filter(i=>cat==="all"||W[i][2]===cat)).slice(0,4);
+const items=shuffle([...ch.map(i=>({i,t:"w",x:W[i][0]})),...ch.map(i=>({i,t:"m",x:W[i][1]}))]);
+$("matchgrid").innerHTML="";
+items.forEach(it=>{
+const b=document.createElement("button");b.textContent=it.x;b.dataset.i=it.i;b.dataset.t=it.t;
+b.onclick=()=>pick(b);$("matchgrid").appendChild(b);
+});
+}
+function pick(b){
+if(b===sel)return;
+if(!sel){sel=b;b.classList.add("selected");return}
+const a=sel;a.classList.remove("selected");sel=null;
+if(a.dataset.t===b.dataset.t){$("mfb").textContent="Biri serbcə, biri tərcümə olmalıdır.";$("mfb").className="feedback";return}
+if(a.dataset.i===b.dataset.i){
+a.classList.add("matched");b.classList.add("matched");found++;addXp(5);
+$("mfb").textContent=found===4?"Bütün cütləri tapdın! 🏆":"Əla! +5 xal";$("mfb").className="feedback good";
+}else{
+missed.add(+(a.dataset.t==="w"?a:b).dataset.i);
+$("mfb").textContent="Bu cüt uyğun deyil. Yenidən yoxla.";$("mfb").className="feedback bad";
+}
+stats();
+}
+function row(i){
+const d=document.createElement("div");d.className="item";
+const t=document.createElement("div");
+t.innerHTML="<strong>"+W[i][0]+(W[i][2]==="iş"?" 💼":"")+(missed.has(i)?" ⚠️":"")+"</strong><small>"+W[i][1]+"</small>";
+const b=document.createElement("button");b.className="sec";b.textContent="🔊";b.onclick=()=>speak(W[i][0]);
+d.append(t,b);return d;
+}
+function renderList(){
+$("learnsub").textContent=W.length+" söz · 💼 iş sözləri, ⚠️ səhv etdiyin sözlər.";
+const nz=s=>s.toLowerCase().replace(/đ/g,"d").replace(/ə/g,"e").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,""),q=nz($("q").value.trim());$("wordlist").innerHTML="";let n=0;W.forEach((w,i)=>{if(q&&!nz(w[0]+" "+w[1]).includes(q))return;n++;$("wordlist").appendChild(row(i))});if(!n)$("wordlist").textContent="Heç nə tapılmadı.";
+}
+function renderReview(){
+const ids=[...missed];
+$("reviewsub").textContent=ids.length?ids.length+" söz təkrar gözləyir. Testdə düz cavab verdikcə siyahıdan silinir.":"Hələ səhv söz yoxdur 👏 Testdə səhv etdiyin sözlər burada görünəcək.";
+$("reviewlist").innerHTML="";ids.forEach(i=>$("reviewlist").appendChild(row(i)));
+$("startmissed").classList.toggle("hidden",!ids.length);
+}
+function show(id){
+document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+["quiz","match","learn","review","alpha","lessons","lesson","video"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+if(id==="match")newMatch();if(id==="learn")renderList();if(id==="review")renderReview();if(id==="alpha")renderAlpha();if(id==="lessons")renderLessons();$("daily").classList.toggle("hidden",id!=="quiz");if(id!=="video"){VP.run++;try{speechSynthesis.cancel()}catch(e){}}
+}
+function startQuiz(m){mode=m;bag=[];show("quiz");newQuestion(true)}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$("speak").onclick=()=>speak(W[cur][0]);
+$("next").onclick=()=>newQuestion(true);
+const CATS=["all","iş","söhbət","yemək","səyahət","say","ailə","feil","sifət","vaxt","qram","bədən","ev","təbiət","rəng","geyim"],CL={qram:"bağlayıcılar",bədən:"bədən",ev:"ev",təbiət:"təbiət",rəng:"rənglər",geyim:"geyim",all:"hamısı","iş":"iş","söhbət":"söhbət","yemək":"yemək","səyahət":"səyahət",say:"rəqəmlər","ailə":"ailə",feil:"feillər","sifət":"sifətlər",vaxt:"vaxt"};
+$("catbtn").onclick=()=>{cat=CATS[(CATS.indexOf(cat)+1)%CATS.length];bag=[];$("catbtn").textContent="📂 Mövzu: "+CL[cat];newQuestion(true)};
+$("dstart").onclick=startLesson;$("dvideo").onclick=startVideo;
+$("newmatch").onclick=newMatch;
+$("startmissed").onclick=()=>startQuiz("missed");
+$("startall").onclick=()=>startQuiz("all");
+$("soundbtn").onclick=()=>{sound=!sound;put("sgSound",sound?"1":"0");paintSound()};
+$("reset").onclick=()=>{
+if(!resetArm){resetArm=true;$("reset").textContent="Əminsən? Təsdiq üçün yenidən bas";return}
+points=0;known=0;best=0;streak=0;asked=0;missed.clear();seen={};dayStreak=0;dayXp=0;lastDay="";resetArm=false;
+$("reset").textContent="İrəliləyişi sıfırla";stats();renderList();
+};
+const AL=[["А","a",""],["Б","b",""],["В","v",""],["Г","g",""],["Д","d",""],["Ђ","đ","yumşaq c (dj)"],["Е","e",""],["Ж","ž","j (jurnaldakı)"],["З","z",""],["И","i",""],["Ј","j","y"],["К","k",""],["Л","l",""],["Љ","lj","lya"],["М","m",""],["Н","n",""],["Њ","nj","nya"],["О","o",""],["П","p",""],["Р","r","diş r"],["С","s",""],["Т","t",""],["Ћ","ć","yumşaq ç"],["У","u",""],["Ф","f",""],["Х","h","x / h"],["Ц","c","ts"],["Ч","č","ç"],["Џ","dž","c (cərgə)"],["Ш","š","ş"]];
+const LS=[
+["1. Artikl yoxdur","Serb dilində the / a kimi artikl yoxdur. <b>Kuća</b> həm ev, həm bu ev, həm bir ev deməkdir. Mənanı kontekst verir."],
+["2. Əvəzliklər","<b>ja</b> mən · <b>ti</b> sən · <b>on</b> o (kişi) · <b>ona</b> o (qadın) · <b>ono</b> o (cansız) · <b>mi</b> biz · <b>vi</b> siz · <b>oni</b> onlar.<br>Əvəzlik çox vaxt buraxılır: <b>Radim</b> = (Mən) işləyirəm."],
+["3. Olmaq feli (biti)","<b>sam</b> mən · <b>si</b> sən · <b>je</b> o · <b>smo</b> biz · <b>ste</b> siz · <b>su</b> onlar.<br>Ja sam student. — Mən tələbəyəm.<br>İnkar: <b>nisam, nisi, nije, nismo, niste, nisu</b>."],
+["4. Cins","Üç cins var. Samitlə bitənlər adətən kişi (<b>grad</b> şəhər), -a ilə bitənlər qadın (<b>kuća</b> ev), -o / -e ilə bitənlər neytral (<b>selo</b> kənd, <b>more</b> dəniz).<br>Sifət cinsə görə dəyişir: <b>nov grad, nova kuća, novo selo</b>."],
+["5. Hallar (7 padež)","<b>Kuća</b> (ev) sözünün halları:<br>Nominativ: kuća — ev<br>Genitiv: kuće — evin<br>Dativ: kući — evə<br>Akuzativ: kuću — evi<br>Vokativ: kućo — ey ev!<br>İnstrumental: kućom — ev ilə<br>Lokativ: kući — evdə / ev haqqında<br>Əvvəl nominativ və akuzativi öyrən: <b>Imam kuću.</b> — Evim var."],
+["6. Feil çəkimi","<b>raditi</b> (işləmək): radim, radiš, radi, radimo, radite, rade.<br>Keçmiş: <b>radio sam</b> (kişi) / <b>radila sam</b> (qadın) — işlədim.<br>Gələcək: <b>radiću</b> və ya <b>ću raditi</b> — işləyəcəyəm."],
+["7. İnkar və sual","İnkar: feildən əvvəl <b>ne</b>: Ne radim. — İşləmirəm. Bəzi feillər birləşir: <b>nemam</b> (yoxdur), <b>neću</b> (istəmirəm / etməyəcəyəm).<br>Sual: <b>Da li</b> + cümlə: Da li govoriš srpski? — Serbcə danışırsan?"],
+["8. Ti və vi","Dost və yaxın adamla <b>ti</b>, rəsmi yerdə (iş, yaşlı adam) <b>vi</b> işlət: Radiš? (dost) / Radite? (rəsmi)."],
+["9. Yiyəlik əvəzlikləri","<b>moj / moja / moje</b> mənim · <b>tvoj / tvoja / tvoje</b> sənin · <b>njegov</b> onun (kişi) · <b>njen</b> onun (qadın) · <b>naš / naša / naše</b> bizim · <b>vaš / vaša / vaše</b> sizin · <b>njihov</b> onların.<br>İsmin cinsinə uyğunlaşır: <b>moj brat</b> (qardaşım), <b>moja sestra</b> (bacım), <b>moje dete</b> (uşağım)."],
+["10. Sifətin uyğunluğu","Sifət ismin cinsinə və sayına uyğun dəyişir.<br>Tək: <b>dobar čovek</b>, <b>dobra žena</b>, <b>dobro dete</b>.<br>Cəm: <b>dobri ljudi</b>, <b>dobre žene</b>, <b>dobra deca</b>."],
+["11. Cəm (plural)","Kişi cinsi: çox vaxt <b>-i / -ovi</b>: grad → <b>gradovi</b>, prijatelj → <b>prijatelji</b>.<br>Qadın cinsi: <b>-a → -e</b>: kuća → <b>kuće</b>, žena → <b>žene</b>.<br>Neytral: <b>-o → -a</b>: selo → <b>sela</b>, more → <b>mora</b>."],
+["12. İndiki zaman (3 qrup)","<b>-ati</b>: čitati → čitam, čitaš, čita, čitamo, čitate, <b>čitaju</b>.<br><b>-iti</b>: govoriti → govorim, govoriš, govori, govorimo, govorite, <b>govore</b>.<br><b>-eti</b>: videti → vidim, vidiš, vidi, vidimo, vidite, <b>vide</b>."],
+["13. Keçmiş zaman","<b>sam / si / je / smo / ste / su</b> + feilin <b>-o</b> (kişi), <b>-la</b> (qadın), <b>-lo</b> (neytral) forması.<br>Pročitao sam knjigu. — Kitabı oxudum.<br>Ona je radila juče. — O dünən işlədi.<br>Mi smo bili kod kuće. — Biz evdə idik."],
+["14. Gələcək zaman","<b>ću / ćeš / će / ćemo / ćete / će</b> + feilin məsdəri.<br>Sutra ću doći. — Sabah gələcəyəm.<br>Hoćeš li pomoći? — Kömək edəcəksən?<br>Nećemo kasniti. — Gecikməyəcəyik."],
+["15. Əmr forması","Tək: <b>Čekaj!</b> (Gözlə!), <b>Dođi ovamo!</b> (Bura gəl!).<br>Nəzakətli / cəm: <b>Čekajte!</b>, <b>Pomozite mi!</b> (Mənə kömək edin!), <b>Recite mi...</b> (Mənə deyin...)."],
+["16. Saat","<b>Koliko je sati?</b> — Saat neçədir?<br><b>Sada je tri sata.</b> — İndi saat üçdür.<br><b>u osam sati</b> — saat səkkizdə.<br>Diqqət: <b>pola devet</b> = 8:30 (doqquza yarım qalıb)."],
+["17. Rəqəmlər 11–100","11 jedanaest · 12 dvanaest · 13 trinaest · 14 četrnaest · 15 petnaest · 16 šesnaest · 17 sedamnaest · 18 osamnaest · 19 devetnaest · 20 dvadeset · 30 trideset · 40 četrdeset · 50 pedeset · 60 šezdeset · 70 sedamdeset · 80 osamdeset · 90 devedeset · 100 sto."],
+["18. Sual sözləri","<b>ko</b> kim · <b>šta</b> nə · <b>gde</b> harada · <b>kuda</b> hara · <b>kada</b> nə vaxt · <b>zašto</b> niyə · <b>kako</b> necə · <b>koliko</b> neçə / nə qədər · <b>koji / koja / koje</b> hansı · <b>čiji</b> kimin."],
+["19. Önlüklər və hallar","<b>u</b> + lokativ (yer): u kući — evdə. <b>u</b> + akuzativ (istiqamət): idem u kuću — evə gedirəm.<br><b>sa</b> + instrumental: sa prijateljem — dostla.<br><b>za</b> + akuzativ: za brata — qardaş üçün.<br><b>od / do / iz</b> + genitiv: od brata — qardaşdan."],
+["20. Imati və nemati","<b>imam, imaš, ima, imamo, imate, imaju</b> — var / malikəm.<br>Inkar: <b>nemam, nemaš, nema, nemamo, nemate, nemaju</b> — yoxdur.<br>Imam vremena. — Vaxtım var. Nemam vremena. — Vaxtım yoxdur.<br>Ima li ovde banke? — Burada bank var?"]
+];
+const DG=[
+["Tanışlıq",[["Dobar dan! Kako se zovete?","Salam! Adınız nədir?"],["Zovem se Ana. A vi?","Adım Anadır. Bəs siz?"],["Ja sam Elvin. Drago mi je.","Mən Elvinəm. Tanış olmağıma şadam."],["Radite li ovde?","Burada işləyirsiniz?"],["Da, radim u kompaniji.","Bəli, şirkətdə işləyirəm."]]],
+["İş görüşü",[["Imate li vremena sutra?","Sabah vaxtınız var?"],["Imam sastanak u deset.","Saat onda görüşüm var."],["Onda se dogovorimo posle podne.","Onda günortadan sonra razılaşaq."],["Može. Pošaljite mi imejl.","Olar. Mənə e-poçt göndərin."]]]
+];
+const G=(t,s)=>DG.push([t,s.split("|").map(p=>p.split("="))]);
+G("Salamlaşma və tanışlıq","Dobro jutro! Kako ste?=Sabahınız xeyir! Necəsiniz?|Dobro sam, hvala. A vi?=Yaxşıyam, sağ olun. Bəs siz?|Drago mi je da vas upoznam.=Sizinlə tanış olmağıma şadam.|Odakle ste?=Haralısınız?|Ja sam iz Azerbejdžana.=Mən Azərbaycandanam.|Živim u Beogradu.=Belqradda yaşayıram.|Imam trideset godina.=Otuz yaşım var.|Ne govorim dobro srpski.=Serbcə yaxşı danışmıram.|Možete li da govorite sporije?=Daha yavaş danışa bilərsiniz?|Ne razumem. Možete li da ponovite?=Başa düşmürəm. Təkrar edə bilərsiniz?|Kako se kaže ovo na srpskom?=Bu serbcə necə deyilir?|Hvala vam puno.=Çox sağ olun.|Molim vas, pomozite mi.=Zəhmət olmasa, mənə kömək edin.|Izvinite, gde je stanica?=Bağışlayın, dayanacaq haradadır?|Prijatno!=Nuş olsun!");
+G("Gündəlik həyat","Ustajem u sedam sati.=Saat yeddidə ayılıram.|Pijem kafu svako jutro.=Hər səhər qəhvə içirəm.|Idem na posao autobusom.=İşə avtobusla gedirəm.|Danas je lepo vreme.=Bu gün hava gözəldir.|Sutra imam slobodan dan.=Sabah boş günüm var.|Večeras ostajem kod kuće.=Bu axşam evdə qalıram.|Volim da čitam knjige.=Kitab oxumağı sevirəm.|Moja porodica je velika.=Ailəm böyükdür.|Imam dva brata i jednu sestru.=İki qardaşım və bir bacım var.|Gladan sam. Hajde da jedemo.=Acam. Gəl yeyək.|Žedan sam. Hoću vode.=Susamışam. Su istəyirəm.|Umoran sam i idem da spavam.=Yorğunam və yatmağa gedirəm.");
+G("Restoran və alış-veriş","Imate li slobodan sto?=Boş masanız var?|Jelovnik, molim.=Menyu, zəhmət olmasa.|Hoću supu i salatu.=Şorba və salat istəyirəm.|Šta preporučujete?=Nəyi məsləhət görürsünüz?|Račun, molim.=Hesab, zəhmət olmasa.|Koliko košta ovo?=Bu neçəyədir?|To je preskupo.=Bu çox bahadır.|Imate li manju veličinu?=Daha kiçik ölçünüz var?|Mogu li da platim karticom?=Kartla ödəyə bilərəm?|Samo gledam, hvala.=Sadəcə baxıram, sağ olun.|Uzimam ovo.=Bunu götürürəm.|Gde je najbliža apoteka?=Ən yaxın aptek haradadır?");
+G("Səyahət","Gde je autobuska stanica?=Avtobus stansiyası haradadır?|Jedna karta za Novi Sad, molim.=Novi Sada bir bilet, zəhmət olmasa.|U koliko sati polazi voz?=Qatar saat neçədə yola düşür?|Koliko traje putovanje?=Səyahət nə qədər çəkir?|Imam rezervaciju za dve noći.=İki gecəlik rezervasiyam var.|Gde je moja soba?=Mənim otağım haradadır?|Skrenite levo, pa pravo.=Sola dönün, sonra düz gedin.|Da li je daleko odavde?=Buradan uzaqdır?|Treba mi taksi.=Mənə taksi lazımdır.|Izgubio sam pasoš.=Pasportumu itirmişəm.|Pozovite hitnu pomoć!=Təcili yardım çağırın!|Gde je najbliža bolnica?=Ən yaxın xəstəxana haradadır?");
+G("İş həyatı","Radim kao inženjer.=Mühəndis kimi işləyirəm.|Radim u velikoj kompaniji.=Böyük şirkətdə işləyirəm.|Moj šef je veoma ljubazan.=Rəisim çox nəzakətlidir.|Imam sastanak u deset sati.=Saat onda görüşüm var.|Možete li da pošaljete izveštaj do petka?=Hesabatı cümə gününə qədər göndərə bilərsiniz?|Rok je sledeće nedelje.=Son tarix gələn həftədir.|Tražim posao u Beogradu.=Belqradda iş axtarıram.|Imam pet godina iskustva.=Beş illik təcrübəm var.|Kolika je plata?=Maaş nə qədərdir?|Radno vreme je od devet do pet.=İş saatları doqquzdan beşə qədərdir.|Potpisaću ugovor sutra.=Müqaviləni sabah imzalayacağam.|Hvala na ponudi, razmislićemo.=Təklifə görə sağ olun, düşünəcəyik.|Molim vas, pošaljite mi račun.=Zəhmət olmasa, mənə faktura göndərin.|Nažalost, ne mogu da dođem.=Təəssüf ki, gələ bilmirəm.|Dogovoreno!=Razılaşdıq!");
+G("Hisslər və fikirlər","Veoma sam srećan.=Çox xoşbəxtəm.|Žao mi je.=Təəssüf edirəm.|Ne brini, sve je u redu.=Narahat olma, hər şey qaydasındadır.|Volim te.=Səni sevirəm.|Nedostaješ mi.=Səni darıxıram.|Šta se desilo?=Nə baş verdi?|Mislim da imaš pravo.=Düşünürəm ki, haqlısan.|Slažem se sa tobom.=Səninlə razıyam.|Ne slažem se.=Razı deyiləm.|Srećan put!=Yolun açıq olsun!");
+const CY={lj:"љ",nj:"њ",dž:"џ",a:"а",b:"б",v:"в",g:"г",d:"д",đ:"ђ",e:"е",ž:"ж",z:"з",i:"и",j:"ј",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",t:"т",ć:"ћ",u:"у",f:"ф",h:"х",c:"ц",č:"ч",š:"ш"};
+const cyr=s=>{const r=s.toLowerCase().replace(/lj|nj|dž|./g,m=>CY[m]||m);return s[0]===s[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r};
+let LN={};
+const mk=h=>{const d=document.createElement("div");d.innerHTML=h;return d};
+const mb=(t,f,c)=>{const b=document.createElement("button");b.textContent=t;if(c)b.className=c;b.onclick=f;return b};
+function startLesson(){
+const base=W.map((_,i)=>i).filter(i=>cat==="all"||W[i][2]===cat);
+const nw=base.filter(i=>seen[i]===undefined).slice(0,5);
+let rv=shuffle(base.filter(i=>seen[i]!==undefined&&!nw.includes(i)&&(missed.has(i)||seen[i]<2))).slice(0,nw.length?3:8);
+if(!nw.length&&!rv.length)rv=shuffle(base).slice(0,8);
+LN={nw,rv,k:0,bad:new Set(),xp:0,q:[],done:0,tot:0};
+show("lesson");
+nw.length?learnCard():startPractice();
+}
+function learnCard(){
+const i=LN.nw[LN.k],w=W[i],b=$("lbody"),last=LN.k===LN.nw.length-1;
+if(seen[i]===undefined)seen[i]=0;
+$("lstep").textContent="Yeni söz "+(LN.k+1)+"/"+LN.nw.length;
+$("lbar").style.width=(LN.k/LN.nw.length*50)+"%";
+b.innerHTML="";
+b.append(mk('<div class="word">'+w[0]+'</div>'),mk('<div style="text-align:center;color:var(--muted)">'+cyr(w[0])+'</div>'),mk('<div class="word" style="font-size:28px;color:var(--green)">'+w[1]+'</div>'),mk('<p style="text-align:center">Səsini dinlə və ucadan 2–3 dəfə təkrar et 🗣️</p>'));
+const a=document.createElement("div");a.className="actions";
+a.append(mb("🔊 Dinlə",()=>speak(w[0]),"sec"),mb(last?"Məşqə keç →":"Növbəti söz →",()=>{if(last)startPractice();else{LN.k++;learnCard()}}));
+b.appendChild(a);speak(w[0]);stats();
+}
+function startPractice(){
+const it=[];
+LN.nw.forEach(i=>it.push({i,d:0},{i,d:1}));
+LN.rv.forEach(i=>it.push({i,d:0}));
+LN.q=shuffle(it);LN.tot=LN.q.length;LN.done=0;practice();
+}
+function practice(){
+const b=$("lbody");b.innerHTML="";
+if(!LN.q.length)return finishLesson();
+const it=LN.q[0],i=it.i,w=W[i],ans=it.d?0:1;
+$("lstep").textContent="Məşq · "+(LN.done+1)+"/"+LN.tot;
+$("lbar").style.width=(50+LN.done/LN.tot*50)+"%";
+const h=document.createElement("p");h.style.textAlign="center";h.textContent=it.d?"Serbcəsi hansıdır?":"Mənası nədir?";
+const p=document.createElement("div");p.className="word";p.style.fontSize="34px";p.textContent=w[it.d?1:0];
+b.append(h,p);
+if(!it.d)b.appendChild(mb("🔊 Dinlə",()=>speak(w[0]),"sec"));
+let dist=W.map((_,k)=>k).filter(k=>k!==i&&W[k][2]===w[2]);
+if(dist.length<3)dist=W.map((_,k)=>k).filter(k=>k!==i);
+const box=document.createElement("div");box.className="answers";
+const fb=document.createElement("div");fb.className="feedback";
+shuffle([i,...shuffle(dist).slice(0,3)]).forEach(o=>{
+const x=document.createElement("button");x.textContent=W[o][ans];x.dataset.o=o;
+x.onclick=()=>{
+if(box.dataset.d)return;box.dataset.d=1;
+[...box.children].forEach(c=>c.disabled=true);
+LN.q.shift();
+if(o===i){
+x.classList.add("correct");fb.textContent="Düzdür! ✅ "+w[0]+" = "+w[1];fb.className="feedback good";
+LN.done++;if(!LN.bad.has(i)){addXp(5);LN.xp+=5}
+}else{
+x.classList.add("wrong");[...box.children].forEach(c=>{if(+c.dataset.o===i)c.classList.add("correct")});
+fb.textContent="Düzgün: "+w[0]+" = "+w[1]+" — bir daha cəhd edəcəksən";fb.className="feedback bad";
+LN.bad.add(i);missed.add(i);seen[i]=0;LN.q.push({i,d:it.d});LN.tot++;
+}
+speak(w[0]);stats();
+const a=document.createElement("div");a.className="actions";a.appendChild(mb("Davam →",practice));b.appendChild(a);
+};
+box.appendChild(x);
+});
+b.append(box,fb);
+}
+function finishLesson(){
+[...LN.nw,...LN.rv].forEach(i=>{if(!LN.bad.has(i))seen[i]=(seen[i]||0)+1});
+addXp(10);LN.xp+=10;stats();
+$("lbar").style.width="100%";$("lstep").textContent="Dərs bitdi";
+const b=$("lbody");b.innerHTML="";
+b.appendChild(mk("<h1>🎉 Əla iş!</h1><p>+"+LN.xp+" xal. "+(LN.nw.length?LN.nw.length+" yeni söz öyrəndin":"Təkrar dərsi tamamlandı")+(LN.nw.length&&LN.rv.length?", "+LN.rv.length+" sözü təkrar etdin":"")+". Bir də dinləyib ucadan de:</p>"));
+const l=document.createElement("div");l.className="list";[...LN.nw,...LN.rv].forEach(i=>l.appendChild(row(i)));b.appendChild(l);
+const a=document.createElement("div");a.className="actions";
+a.append(mb("Növbəti dərs →",startLesson),mb("Ana səhifə",()=>show("quiz"),"sec"));b.appendChild(a);
+}
+let VP={run:0,ids:[],idx:0,paused:false};
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+const say2=(t,l,r)=>new Promise(res=>{
+if(!("speechSynthesis" in window)){setTimeout(res,1500);return}
+try{
+speechSynthesis.cancel();
+const vs=speechSynthesis.getVoices(),v=vs.find(x=>x.lang.toLowerCase().startsWith(l.slice(0,2)));
+if(!v&&l!=="sr-RS"){setTimeout(res,1500);return}
+const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||.85;if(v)u.voice=v;
+let d=false;const f=()=>{if(!d){d=true;res()}};
+u.onend=f;u.onerror=f;setTimeout(f,7000);speechSynthesis.speak(u);
+}catch(e){setTimeout(res,1500)}
+});
+function startVideo(){
+const base=W.map((_,i)=>i).filter(i=>cat==="all"||W[i][2]===cat);
+let ids=base.filter(i=>seen[i]===undefined).slice(0,5);
+if(!ids.length)ids=shuffle(base).slice(0,5);
+VP.ids=ids;show("video");playFrom(0);
+}
+async function playFrom(idx){
+const t=++VP.run;VP.paused=false;$("vplay").textContent="⏸";
+const ck=async()=>{while(VP.paused&&t===VP.run)await sl(200);if(t!==VP.run)throw 0};
+try{
+for(let k=idx;k<=VP.ids.length;k++){
+VP.idx=k;$("vbar").style.width=(k/(VP.ids.length+1)*100)+"%";
+const s=$("vscreen");s.innerHTML="";
+if(k===VP.ids.length){
+$("vbar").style.width="100%";
+s.appendChild(mk('<div class="vtag">Təkrar</div>'));
+for(const i of VP.ids){s.appendChild(mk("<div><b>"+W[i][0]+"</b> — "+W[i][1]+"</div>"));await say2(W[i][0],"sr-RS",.85);await ck();await sl(400);await ck()}
+const a=document.createElement("div");a.className="actions";
+a.append(mb("Məşqə keç →",()=>{LN={nw:VP.ids,rv:[],k:0,bad:new Set(),xp:0,q:[],done:0,tot:0};show("lesson");startPractice()}),mb("Yenidən izlə",()=>playFrom(0),"sec"));
+s.appendChild(a);return;
+}
+const i=VP.ids[k],w=W[i];if(seen[i]===undefined)seen[i]=0;
+const add=h=>s.appendChild(mk(h));
+add('<div class="vtag">Söz '+(k+1)+'/'+VP.ids.length+'</div>');
+add('<div class="word">'+w[0]+'</div>');await ck();await say2(w[0],"sr-RS",.8);await ck();await sl(500);await ck();
+add('<div class="vc">'+cyr(w[0])+'</div>');await sl(900);await ck();
+add('<div class="word vm">'+w[1]+'</div>');await say2(w[1],"az-AZ",.9);await ck();await sl(700);await ck();
+add('<p class="vt">🗣️ İndi sən ucadan de</p>');await say2(w[0],"sr-RS",.7);await ck();await sl(2500);await ck();
+}
+}catch(e){}
+}
+$("vprev").onclick=()=>playFrom(Math.max(0,VP.idx-1));
+$("vnext").onclick=()=>playFrom(Math.min(VP.ids.length,VP.idx+1));
+$("vplay").onclick=()=>{VP.paused=!VP.paused;$("vplay").textContent=VP.paused?"▶":"⏸";if(VP.paused)try{speechSynthesis.cancel()}catch(e){}};
+function renderAlpha(){
+const g=$("alphagrid");
+g.innerHTML=AL.map((a,i)=>`<button data-a="${i}"><b>${a[0]} ${a[1]}</b><small>${a[2]||"eyni"}</small></button>`).join("");
+[...g.children].forEach(b=>b.onclick=()=>speak(AL[b.dataset.a][1]));
+}
+function renderLessons(){
+$("lessonlist").innerHTML=LS.map(l=>`<details><summary>${l[0]}</summary><p>${l[1]}</p></details>`).join("");
+const dl=$("dialoglist");dl.innerHTML="";
+DG.forEach(d=>{
+const h=document.createElement("details"),sm=document.createElement("summary"),c=document.createElement("div");c.className="list";sm.textContent=d[0]+(d[1].length>5?" ("+d[1].length+")":"");h.append(sm,c);dl.appendChild(h);
+d[1].forEach(([s,a])=>{
+const r=document.createElement("div");r.className="item";
+const t=document.createElement("div");t.innerHTML="<strong></strong><small></small>";
+t.firstChild.textContent=s;t.lastChild.textContent=a;
+const b=document.createElement("button");b.className="sec";b.textContent="🔊";b.onclick=()=>speak(s);
+r.append(t,b);c.appendChild(r);
+});
+});
+}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+$("q").oninput=renderList;paintSound();wotd();stats();newQuestion(false);
+</script>
+</body>
+</html># Srpski
